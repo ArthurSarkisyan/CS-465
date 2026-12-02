@@ -1,0 +1,36 @@
+<div class="card h-100">
+  <div class="card-header">
+    {{ trip.name }}
+  </div>
+
+  <img
+    src="assets/images/{{ trip.image }}"
+    class="card-img-top"
+    alt="{{ trip.name }}"
+  >
+
+  <div class="card-body">
+    <h5 class="card-title">{{ trip.resort }}</h5>
+
+    <h6 class="card-subtitle mb-2 text-muted">
+      {{ trip.length }} | {{ trip.perPerson }} per person
+    </h6>
+
+    <p class="card-text">
+      {{ trip.description }}
+    </p>
+
+    <a
+      [routerLink]="['/edit-trip', trip.code]"
+      class="btn btn-primary">
+      Edit Trip
+    </a>
+
+    <button
+      type="button"
+      class="btn btn-danger ms-2"
+      (click)="deleteTrip()">
+      Delete Trip
+    </button>
+  </div>
+</div>
