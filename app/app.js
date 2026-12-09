@@ -1,7 +1,12 @@
+require('dotenv').config();
 const express = require('express');
 require('./app_api/models/db');
 const path = require('path');
 const hbs = require('hbs');
+const passport = require('passport');
+
+// Load Passport authentication configuration
+require('./app_api/config/passport');
 
 const app = express();
 const PORT = 3000;
@@ -30,6 +35,9 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+// Initialize Passport authentication
+app.use(passport.initialize());
+
 // Import the website routes
 const indexRouter = require('./app_server/routes/index');
 const apiRouter = require('./app_api/routes/index');
@@ -40,6 +48,17 @@ app.use('/api', apiRouter);
 
 // Serve static files such as CSS, images, and other HTML pages
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Handle unauthorized JWT requests
+app.use((err, req, res, next) => {
+  if (err.name === 'UnauthorizedError') {
+    return res.status(401).json({
+      message: err.message
+    });
+  }
+
+  next(err);
+});
 
 // Start the Express server
 app.listen(PORT, () => {

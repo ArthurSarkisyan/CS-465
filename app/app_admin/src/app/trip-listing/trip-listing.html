@@ -1,4 +1,13 @@
 <div class="container mt-4">
+
+  @if (isLoggedIn()) {
+    <div class="mb-3">
+      <a routerLink="/add-trip" class="btn btn-success">
+        Add Trip
+      </a>
+    </div>
+  }
+
   <div class="row">
     @for (trip of trips; track trip.code) {
       <div class="col-md-4 mb-4">
@@ -9,4 +18,5 @@
       </div>
     }
   </div>
+
 </div>
