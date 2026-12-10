@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand navbar-light bg-light">
+
+    <a class="navbar-brand" routerLink="/">
+        <img src="/assets/images/logo.png" alt="Travlr Getaways">
+    </a>
+
+    <div class="collapse navbar-collapse">
+        <div class="navbar-nav">
+            <a class="nav-link active" routerLink="/">
+                Trips
+            </a>
+        </div>
+    </div>
+
+    <div class="navbar-end">
+
+        @if (!isLoggedIn()) {
+            <a class="nav-link" routerLink="/login">
+                Log In
+            </a>
+        } @else {
+            <button
+                class="btn btn-outline-secondary"
+                type="button"
+                (click)="onLogout()">
+                Log Out
+            </button>
+        }
+
+    </div>
+
+</nav>
